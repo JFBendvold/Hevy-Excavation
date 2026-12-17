@@ -58,7 +58,25 @@ function save() {
 
 const QUIET = ['The dust settled.', 'Even mountains take a deload.', 'This is when the rock grows.', 'The ground enjoyed the rest.'];
 
-const size = () => ({ w: document.documentElement.clientWidth, h: screen.clientHeight });
+/**
+ * On touch screens the address bar comes and goes while you scroll, and some browsers resize the whole
+ * page when it does. So there the height is measured once per width, and the picture reaches far enough
+ * down to fill the window when the bar is away.
+ */
+const touch = matchMedia('(pointer: coarse)').matches;
+let lastSize = { w: 0, h: 0, spare: 0 };
+function size() {
+  const w = document.documentElement.clientWidth;
+  if (touch && w === lastSize.w) return lastSize;
+  screen.style.height = '';
+  const h = screen.clientHeight;
+  if (!touch) return { w, h, spare: 0 };
+  const device = w > h ? Math.min(window.screen.width, window.screen.height) : Math.max(window.screen.width, window.screen.height);
+  const spare = Math.min(260, Math.max(0, device - h));
+  screen.style.height = `${h + spare}px`;
+  document.documentElement.style.setProperty('--vh', `${h / 100}px`);
+  return { w, h, spare };
+}
 
 function open(history: History) {
   site = excavate(history);
@@ -71,8 +89,8 @@ function open(history: History) {
 
 function build() {
   if (!world) return;
-  const { w, h } = size();
-  world.load(site, w, h, !!site.finale && found.has(site.finale.id));
+  lastSize = size();
+  world.load(site, lastSize.w, lastSize.h, !!site.finale && found.has(site.finale.id), lastSize.spare);
   gemCount = 0;
   const { view, layout } = world;
   dig.replaceChildren();
@@ -659,7 +677,6 @@ $('disconnect').addEventListener('click', async () => {
 
 // ---------------------------------------------------------------- start
 
-let lastSize = { w: 0, h: 0 };
 let resizeTimer = 0;
 addEventListener('resize', () => {
   clearTimeout(resizeTimer);
@@ -668,7 +685,6 @@ addEventListener('resize', () => {
     if (!world || (w === lastSize.w && h === lastSize.h)) return;
     // Keep the same spot in the rock in view.
     const at = scrollY / Math.max(1, dig.offsetHeight);
-    lastSize = { w, h };
     build();
     scrollTo({ top: at * dig.offsetHeight });
   }, 120);
@@ -681,8 +697,7 @@ try {
   // No WebGL: the same content, as text.
   $('status').textContent = 'Your browser cannot draw the dig site, so here are the field notes instead.';
 }
-const { w, h } = size();
-lastSize = { w, h };
+if (world) world.glued = touch;
 open(demoHistory());
 if (world) {
   (world as World).onRide = (event) => { sound[event](); if (event !== 'lamp') navigator.vibrate?.(event === 'land' ? 25 : 40); };
