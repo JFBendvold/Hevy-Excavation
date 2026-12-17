@@ -16,6 +16,8 @@ export class PixelPass {
   private blitScene = new THREE.Scene();
   private texel = 1;
   private low = new THREE.Vector2(1, 1);
+  /** Drawn rows without the spare ones at the bottom. */
+  private rows = 1;
 
   constructor(private renderer: THREE.WebGLRenderer) {
     this.target = new THREE.WebGLRenderTarget(1, 1, {
@@ -35,6 +37,7 @@ export class PixelPass {
         size: { value: new THREE.Vector2(1, 1) },
         range: { value: this.camera.far - this.camera.near },
         skyOffset: { value: 0 },
+        below: { value: 0 },
         time: { value: 0 },
       },
       vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }',
@@ -42,7 +45,7 @@ export class PixelPass {
         precision highp float;
         uniform sampler2D tColor;
         uniform sampler2D tDepth;
-        uniform float pixel, range, skyOffset, time;
+        uniform float pixel, range, skyOffset, time, below;
         uniform vec2 shift, grid, size;
 
         float bayer(ivec2 p) {
@@ -79,7 +82,7 @@ export class PixelPass {
           float d = texelFetch(tDepth, p, 0).r;
           vec3 c;
           if (d >= 1.0) {
-            c = sky(vec2(p));
+            c = sky(vec2(p) - vec2(0.0, floor(below)));
           } else {
             c = toSrgb(texelFetch(tColor, p, 0).rgb);
             // A dark pixel where something nearer ends, a light one along upper edges.
@@ -101,12 +104,14 @@ export class PixelPass {
     this.blitScene.add(this.quad);
   }
 
-  /** `pixel` is how many device pixels wide one drawn pixel is. */
-  resize(width: number, height: number, dpr: number, pixel: number, viewH: number) {
+  /** `pixel` is how many device pixels wide one drawn pixel is. `spare` is extra picture below the normal view. */
+  resize(width: number, height: number, dpr: number, pixel: number, viewH: number, spare = 0) {
     this.renderer.setPixelRatio(dpr);
-    this.renderer.setSize(width, height, false);
+    this.renderer.setSize(width, height + spare, false);
+    const below = (spare * dpr) / pixel;
     const w = Math.ceil((width * dpr) / pixel) + 3;
-    const h = Math.ceil((height * dpr) / pixel) + 3;
+    const h = Math.ceil(((height + spare) * dpr) / pixel) + 3;
+    this.rows = Math.ceil((height * dpr) / pixel) + 3;
     this.low.set(w, h);
     this.target.setSize(w, h);
     this.texel = (viewH * pixel) / (height * dpr);
@@ -115,12 +120,13 @@ export class PixelPass {
     const halfH = (height * dpr) / pixel / 2;
     this.camera.left = -(halfW + 1) * this.texel;
     this.camera.right = this.camera.left + w * this.texel;
-    this.camera.bottom = -(halfH + 1) * this.texel;
+    this.camera.bottom = -(halfH + below + 1) * this.texel;
     this.camera.top = this.camera.bottom + h * this.texel;
     this.camera.updateProjectionMatrix();
     const u = this.quad.material.uniforms;
     u.pixel.value = pixel;
-    u.size.value.set(w, h);
+    u.size.value.set(w, this.rows);
+    u.below.value = below;
   }
 
   /** Draws everything once, unseen, so nothing has to be prepared in the middle of a scroll. */
@@ -146,7 +152,7 @@ export class PixelPass {
     const u = this.quad.material.uniforms;
     u.shift.value.set(x / this.texel - tx, (y * cos) / this.texel - ty);
     u.grid.value.set(((tx % 4) + 4) % 4, ((ty % 4) + 4) % 4);
-    u.skyOffset.value = ((camTop * cos) / this.texel - ty) / this.low.y * 0.8;
+    u.skyOffset.value = ((camTop * cos) / this.texel - ty) / this.rows * 0.8;
     u.time.value = time;
 
     const snappedY = (ty * this.texel) / cos;

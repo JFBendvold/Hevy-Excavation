@@ -36,6 +36,9 @@ export class World {
   private relics = new Map<string, RelicNode>();
   private rumble = 0;
   private site!: Site;
+  private spare = 0;
+  /** For touch: fingers scroll smoothly by themselves, and easing on top of that only makes the rock trail behind. */
+  glued = false;
   private guest = false;
 
   private scroll = 0;
@@ -62,8 +65,9 @@ export class World {
   }
 
   /** `guest`: the last rare find is out, and has joined the others on the surface. */
-  load(site: Site, width: number, height: number, guest = false) {
+  load(site: Site, width: number, height: number, guest = false, spare = 0) {
     this.clear();
+    this.spare = spare;
     this.site = site;
     this.guest = guest;
     this.view = new View(width, height);
@@ -135,7 +139,7 @@ export class World {
   private resizePass() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pixel = Math.max(2, Math.round(((this.view.height * dpr) / ROWS) * this.coarser));
-    this.pass.resize(this.view.width, this.view.height, dpr, pixel, this.view.viewH);
+    this.pass.resize(this.view.width, this.view.height, dpr, pixel, this.view.viewH, this.spare);
   }
 
   setScroll(px: number, jump = false) {
@@ -227,6 +231,7 @@ export class World {
       const raw = now - this.last;
       this.last = now;
       if (this.paused || document.hidden) return;
+      if (this.glued) this.scroll = scrollY;
       this.tick(Math.min(0.05, raw / 1000));
       if (raw < 200) this.adapt(raw);
     };
@@ -248,7 +253,7 @@ export class World {
     this.time += dt;
     const { view, calm, time } = this;
     const goal = view.cameraY(this.scroll);
-    this.camY = calm ? goal : this.camY + (goal - this.camY) * (1 - Math.exp(-dt * 16));
+    this.camY = calm || this.glued ? goal : this.camY + (goal - this.camY) * (1 - Math.exp(-dt * 16));
     if (Math.abs(goal - this.camY) < 0.002) this.camY = goal;
 
     // Daylight fades into lantern light.

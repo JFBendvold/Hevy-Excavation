@@ -1,0 +1,14 @@
+// Uploads what `astro build` made. It lives in this folder because the Astro adapter refuses to build
+// when there is a Wrangler file in the project root.
+{
+  "name": "hevy-excavation",
+  "main": "../.cloudflare/output/v1/workers/default/bundle/entry.mjs",
+  "compatibility_date": "2026-12-10",
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.mjs", "**/*.js"] }],
+  "assets": { "directory": "../.cloudflare/output/v1/workers/default/assets", "binding": "ASSETS" },
+  "workers_dev": true,
+  "preview_urls": false,
+  // Request logs would include the one-time login codes in the callback address.
+  "observability": { "enabled": false }
+}
