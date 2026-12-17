@@ -2,7 +2,9 @@ import { defineConfig, envField } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
-  adapter: cloudflare(),
+  // No image service and no sessions: the site uses neither, and sessions would come with a database.
+  adapter: cloudflare({ imageService: 'passthrough' }),
+  session: false,
   devToolbar: { enabled: false },
   env: {
     schema: {

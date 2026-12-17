@@ -54,3 +54,6 @@ The rules live in `src/lib/geology` and have no dependency on the 3D scene in `s
 | `npm test` | Tests for the geology rules and the Hevy client |
 | `npm run check` | Type checks |
 | `npm run build` | Production build for Cloudflare |
+| `npm run deploy` | Builds and uploads to Cloudflare |
+
+A deployed copy needs its own redirect URI in the OAuth app (`https://<address>/oauth/callback`), and the client ID and secret as Worker secrets: `npx wrangler secret bulk .env --config deploy/wrangler.jsonc`.
