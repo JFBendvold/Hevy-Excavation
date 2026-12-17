@@ -1,0 +1,40 @@
+<section id="museum" aria-labelledby="museum-title">
+  <div class="inner">
+    <h2 id="museum-title">The museum</h2>
+    <p id="museum-count"></p>
+    <div id="rare">
+      <h3>Rare finds</h3>
+      <ul id="rare-shelf"></ul>
+      <h3>Fossils</h3>
+    </div>
+    <ul id="shelf"></ul>
+    <div class="actions">
+      <button class="btn" id="to-top">Back to the surface</button>
+      <button class="btn quiet" id="rebury">Rebury everything</button>
+      <button class="btn quiet" id="disconnect" hidden>Disconnect Hevy</button>
+    </div>
+    <footer>
+      <p>Hevy Excavation is an independent companion for Hevy. It is not made, run or endorsed by Hevy. <a href="/privacy">Privacy</a></p>
+      <p>Death is declared after more than 90 days of absence, or four times an exercise's usual gap, whichever is longer. PRs are estimated one-rep maxes, or best reps for unweighted exercises.</p>
+    </footer>
+  </div>
+</section>
+
+<style>
+  section { position: relative; z-index: 2; min-height: 100vh; background: #1d1630; color: var(--paper); padding: 5rem 1.25rem 3rem; }
+  .inner { max-width: 68rem; margin: 0 auto; }
+  h2 { font: 400 clamp(2.83rem, 8.26vw, 4.96rem)/1 var(--pixel); margin: 0 0 0.6rem; }
+  h3 { font: 400 1.9rem/1 var(--pixel); margin: 0 0 1.2rem; }
+  #rare-shelf { margin-bottom: 2.8rem; }
+  #rare-shelf :global(button) { border-color: #d9822f; }
+  #museum-count { font-size: 1.15rem; margin: 0 0 2.2rem; max-width: 42rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.6rem 1rem; }
+  ul :global(button) { width: 100%; padding: 0 0 0.7rem; border: 0; border-bottom: 8px solid #6b4632; background: none; color: inherit; cursor: pointer; display: grid; justify-items: center; gap: 0.4rem; height: 100%; align-content: end; font: 400 1.18rem/1.15 var(--pixel); text-wrap: balance; }
+  ul :global(img) { width: 7rem; height: 7rem; image-rendering: pixelated; transition: transform 0.15s steps(3); }
+  ul :global(button:hover img) { transform: translateY(-0.5rem); }
+  ul :global(.unknown) { color: #b3a3c4; }
+  ul :global(.unknown i) { width: 7rem; height: 7rem; display: grid; place-items: center; font: 400 4.01rem/1 var(--pixel); color: #594a75; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 3rem 0; }
+  footer a { color: inherit; }
+  footer { font-size: 0.92rem; color: #b3a3c4; max-width: 44rem; }
+</style>

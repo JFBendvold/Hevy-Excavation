@@ -1,0 +1,44 @@
+---
+import '@fontsource/jersey-15/400.css';
+import '@fontsource/courier-prime/400.css';
+import '../styles/global.css';
+
+export const prerender = true;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | Hevy Excavation</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main>
+      <h1>Privacy</h1>
+      <p>Hevy Excavation is an independent companion for Hevy. It is not made, run or endorsed by Hevy.</p>
+      <h2>The demo site</h2>
+      <p>The demo is a made-up lifter. You do not need an account to dig it.</p>
+      <h2>When you connect Hevy</h2>
+      <p>You choose to connect, and Hevy asks you to approve it. We then read your workouts, your exercises and your weight unit, only to draw your dig site. We cannot change anything in your account.</p>
+      <p>Hevy also sends your username and profile picture with every connection. We ignore them. We drop notes, photos and descriptions from your workouts before they reach your browser.</p>
+      <h2>What is stored, and where</h2>
+      <p>We have no database. Our server passes your history on to your browser and keeps no copy. It is gone when you close or reload the page.</p>
+      <p>Your browser keeps an encrypted cookie with your connection for up to one hour. It also remembers what you have dug up and whether sound is on. We use no tracking or advertising.</p>
+      <p>The site runs on Cloudflare, which handles technical details such as your IP address to deliver it.</p>
+      <h2>Stopping</h2>
+      <p>Press <strong>Disconnect Hevy</strong> in the museum to remove the connection and your progress from this browser. To withdraw your approval completely, open your Hevy profile settings and look under “Apps and AI plugins”.</p>
+      <p><a href="/">Back to the dig</a></p>
+    </main>
+  </body>
+</html>
+
+<style>
+  body { background: var(--paper); }
+  main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font: 400 3.4rem/1 var(--pixel); margin: 0 0 1rem; }
+  h2 { font: 400 1.8rem/1.1 var(--pixel); margin: 2rem 0 0.4rem; }
+  p { margin: 0 0 0.8rem; }
+  a { color: inherit; }
+</style>

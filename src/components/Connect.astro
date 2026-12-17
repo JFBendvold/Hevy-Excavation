@@ -1,0 +1,30 @@
+<dialog id="connect" aria-labelledby="connect-title">
+  <button class="close" data-close aria-label="Close">×</button>
+  <h2 id="connect-title" tabindex="-1">Dig your own site</h2>
+  <p id="connect-note"></p>
+  <p>Connect your Hevy account and your own training becomes the ground. Hevy will ask you to approve this first.</p>
+  <ul>
+    <li><strong>What we read</strong> Your workouts, your exercises, and whether you use kg or lbs.</li>
+    <li><strong>What we change</strong> Nothing. We only ask to read.</li>
+    <li><strong>What we keep</strong> Nothing on our server. Your history goes straight to your browser, and the connection ends after an hour.</li>
+  </ul>
+  <div class="row">
+    <a class="btn" href="/oauth/start">Connect with Hevy</a>
+    <a href="/privacy">Privacy</a>
+  </div>
+</dialog>
+
+<style>
+  dialog { width: min(34rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); margin: auto; overflow: auto; border: 0; padding: 1.8rem; background: var(--paper); color: var(--ink); clip-path: var(--notch); }
+  dialog::backdrop { background: rgb(29 22 48 / 0.75); }
+  .close { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; font: 400 2.12rem/1 var(--pixel); background: none; border: 0; color: inherit; cursor: pointer; }
+  h2 { font: 400 2.6rem/1 var(--pixel); margin: 0 2.5rem 0.7rem 0; outline: none; }
+  p { margin: 0 0 1rem; }
+  #connect-note { font: 400 1.3rem/1.3 var(--pixel); color: #8d3a2c; }
+  #connect-note:empty { display: none; }
+  ul { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+  li { padding: 0.6rem 0; border-top: 3px dotted #b9a27f; }
+  strong { display: block; font: 400 1.35rem/1.2 var(--pixel); }
+  .row { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+  .row a:not(.btn) { color: inherit; }
+</style>

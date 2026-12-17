@@ -1,0 +1,19 @@
+<aside id="gauge" aria-label="Depth" data-hidden>
+  <div class="read"><span id="gauge-date"></span><span id="gauge-depth"></span></div>
+  <div id="gauge-track" aria-hidden="true"><i id="gauge-needle"></i></div>
+</aside>
+
+<style>
+  aside { position: fixed; z-index: 10; right: 1rem; top: 5rem; bottom: 1.5rem; width: 3.4rem; transition: opacity 0.2s; pointer-events: none; }
+  aside[data-hidden] { opacity: 0; visibility: hidden; }
+  #gauge-track { position: absolute; inset: 0 0.6rem 0 auto; width: 0.75rem; background: rgb(29 22 48 / 0.65); cursor: pointer; pointer-events: auto; }
+  #gauge-track::before { content: ''; position: absolute; inset: 0 -0.6rem; }
+  #gauge-track :global(b) { position: absolute; left: 0; right: 0; min-height: 2px; }
+  #gauge-track :global(s) { position: absolute; left: -0.15rem; width: 0.5rem; height: 0.5rem; margin-top: -0.25rem; background: var(--ink); outline: 2px solid var(--paper); }
+  #gauge-track :global(s.found) { background: var(--glow); }
+  #gauge-track :global(s.rare) { width: 0.8rem; height: 0.8rem; margin-top: -0.4rem; left: 0; outline: 0; background: #fff3b8; clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%); z-index: 1; }
+  #gauge-needle { position: absolute; left: -0.5rem; right: -0.5rem; height: 4px; margin-top: -2px; background: var(--paper); z-index: 2; }
+  .read { position: absolute; right: 2.7rem; top: 0; display: grid; text-align: right; white-space: nowrap; font: 400 1.24rem/1.2 var(--pixel); color: var(--paper); text-shadow: 2px 2px 0 var(--ink), -1px 0 0 var(--ink), 0 -1px 0 var(--ink); }
+  @media (max-width: 46rem) { aside { width: 1.2rem; right: 0.35rem; top: 4.6rem; } #gauge-track { width: 0.4rem; right: 0.1rem; inset-inline-end: 0.1rem; } #gauge-track :global(s) { width: 0.35rem; height: 0.35rem; left: 0; } /* A solid chip, because the layer names scroll past right behind it. */ .read { position: fixed; top: 0.8rem; left: 0.7rem; right: auto; text-align: left; font-size: 1.1rem; line-height: 1.1; padding: 0.4rem 0.7rem; background: rgb(42 31 53 / 0.94); clip-path: var(--notch); --s: 4px; text-shadow: none; } }
+  @media (max-width: 22rem) { .read { font-size: 0.98rem; padding-inline: 0.5rem; } }
+</style>

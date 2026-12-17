@@ -1,0 +1,45 @@
+<dialog id="obituary" class="card" aria-labelledby="ob-name">
+  <button class="close" data-close aria-label="Close card">×</button>
+  <div class="specimen">
+    <img id="ob-image" alt="" width="144" height="144" />
+    <p id="ob-tag" class="stamp"></p>
+  </div>
+  <h2 id="ob-name" tabindex="-1"></h2>
+  <p id="ob-latin" class="latin"></p>
+  <p id="ob-dates" class="dates"></p>
+  <p id="ob-body"></p>
+  <p id="ob-survived"></p>
+  <dl id="ob-stats"></dl>
+  <p id="ob-epitaph" class="epitaph"></p>
+</dialog>
+
+<style>
+  .card {
+    position: fixed; inset: 0 0 0 auto; margin: auto 5.5rem auto auto; z-index: 20;
+    width: min(25rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); overflow: auto;
+    padding: 1.5rem 1.6rem 1.4rem; border: 0; color: var(--ink);
+    background: var(--paper); clip-path: var(--notch);
+    box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 7px var(--ink);
+  }
+  .card.left { inset: 0 auto 0 0; margin: auto auto auto 1.5rem; }
+  .card[open] { animation: rise 0.32s steps(6); }
+  @keyframes rise { from { transform: translateY(2.5rem); opacity: 0; } }
+  .close { position: absolute; top: 0.9rem; right: 1rem; width: 2.5rem; height: 2.5rem; font: 400 2.01rem/1 var(--pixel); background: none; border: 0; color: inherit; cursor: pointer; }
+  .specimen { display: flex; align-items: flex-end; gap: 0.9rem; margin-bottom: 0.9rem; }
+  .specimen img { width: 8.5rem; height: 8.5rem; image-rendering: pixelated; background: var(--specimen, #93816e); clip-path: var(--notch); }
+  .stamp { font: 400 1.18rem/1.15 var(--pixel); color: #8d3a2c; margin: 0; max-width: 9rem; }
+  h2 { font: 400 2.06rem/1.05 var(--pixel); margin: 0; text-wrap: balance; outline: none; }
+  .latin { font-style: italic; margin: 0.25rem 0 0; }
+  .dates { font: 400 1.16rem/1.3 var(--pixel); margin: 0.35rem 0 0.8rem; color: #6a5560; }
+  #ob-body, #ob-survived { margin: 0 0 0.7rem; }
+  dl { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 0 0 0.8rem; padding-top: 0.6rem; border-top: 3px dotted #b9a27f; }
+  dl :global(div) { display: flex; flex-direction: column-reverse; }
+  dl :global(dt) { font-size: 0.82rem; color: #6a5560; }
+  dl :global(dd) { margin: 0; font: 400 1.47rem/1.2 var(--pixel); }
+  .epitaph { font: 400 1.36rem/1.2 var(--pixel); margin: 0; text-align: center; color: #8d3a2c; }
+  @media (max-width: 46rem) {
+    .card, .card.left { inset: auto 0 0 0; margin: 0 auto 0.75rem; max-height: 66dvh; padding: 1.1rem 1.2rem; }
+    .specimen img { width: 5.5rem; height: 5.5rem; }
+    h2 { font-size: 1.7rem; }
+  }
+</style>

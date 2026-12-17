@@ -1,0 +1,43 @@
+---
+/** A pixel-art pickaxe, drawn from two curves so there is no image to load. Its left tip is the hot spot. */
+const steel = new Map<string, string>();
+const wood = new Map<string, string>();
+const put = (m: Map<string, string>, x: number, y: number, c: string) => m.set(`${x},${y}`, c);
+
+for (let i = 6; i <= 15; i++) {
+  put(wood, i, i, '#b98450');
+  put(wood, i + 1, i, '#d9a566');
+  put(wood, i, i + 1, '#8a5a36');
+}
+const arc = [[2, 12], [2, 11], [2, 10], [3, 9], [3, 8], [3, 7], [4, 6], [5, 5], [6, 4], [7, 3], [8, 3], [9, 3], [10, 2], [11, 2], [12, 2]];
+arc.forEach(([x, y], i) => {
+  const tip = i < 2 || i > arc.length - 3;
+  put(steel, x, y, '#f2f5fb');
+  if (!tip) { put(steel, x + 1, y + 1, '#a9b0c6'); put(steel, i < 7 ? x + 1 : x, i < 7 ? y : y + 1, '#cfd5e4'); }
+});
+const art = new Map([...wood, ...steel]);
+const outline = new Set<string>();
+for (const key of art.keys()) {
+  const [x, y] = key.split(',').map(Number);
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    if (!art.has(`${x + dx},${y + dy}`)) outline.add(`${x + dx},${y + dy}`);
+  }
+}
+const cells = [...[...outline].map((k) => [k, '#2a1f35']), ...art].map(([k, c]) => ({ x: k.split(',')[0], y: k.split(',')[1], c }));
+---
+
+<div id="pick" hidden aria-hidden="true">
+  <svg viewBox="0 0 18 18" width="54" height="54" shape-rendering="crispEdges">
+    {cells.map(({ x, y, c }) => <rect x={x} y={y} width="1.02" height="1.02" fill={c} />)}
+  </svg>
+  <i></i>
+</div>
+
+<style>
+  /* Each art pixel is 3px, so the tip sits 7.5px in and 37.5px down. Shifting by that puts it on the pointer. */
+  #pick { position: fixed; z-index: 8; left: -7.5px; top: -37.5px; pointer-events: none; will-change: transform; }
+  svg { display: block; overflow: visible; transform-origin: 48px 48px; transform: rotate(16deg); }
+  /* Impact spark: a little pixel star at the tip. */
+  i { position: absolute; left: 4.5px; top: 34.5px; width: 6px; height: 6px; background: #fff; opacity: 0;
+    box-shadow: -12px 0 0 #ffe39a, 12px 0 0 #ffe39a, 0 -12px 0 #ffe39a, 0 12px 0 #ffe39a, -18px -18px 0 #ffb84d, 18px -18px 0 #ffb84d, -18px 18px 0 #ffb84d, 18px 18px 0 #ffb84d; }
+</style>

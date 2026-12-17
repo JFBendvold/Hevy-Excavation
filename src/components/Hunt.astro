@@ -1,0 +1,29 @@
+<dialog id="hunt" aria-labelledby="hunt-title">
+  <button class="close" data-close aria-label="Close rare finds">×</button>
+  <h2 id="hunt-title" tabindex="-1">Rare finds</h2>
+  <p>These are not on the map. Follow the clues and watch the rock for a glint. Not sure? Knock on it. It sounds hollow when you are close.</p>
+  <ul id="hunt-list"></ul>
+</dialog>
+
+<style>
+  dialog { width: min(44rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); margin: auto; overflow: auto; border: 0; padding: 1.8rem; background: var(--paper); color: var(--ink); clip-path: var(--notch); }
+  dialog::backdrop { background: rgb(29 22 48 / 0.75); }
+  .close { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; font: 400 2.12rem/1 var(--pixel); background: none; border: 0; color: inherit; cursor: pointer; }
+  h2 { font: 400 2.6rem/1 var(--pixel); margin: 0 0 0.5rem; outline: none; }
+  p { margin: 0 0 1.2rem; max-width: 36rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  ul :global(li) { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 0.2rem 1rem; align-items: center; padding: 0.7rem 0; border-top: 3px dotted #b9a27f; }
+  ul :global(img), ul :global(i) { width: 4.5rem; height: 4.5rem; image-rendering: pixelated; clip-path: var(--notch); --s: 3px; }
+  ul :global(img) { background: #4a3a63; }
+  ul :global(i) { display: grid; place-items: center; background: #e6d3ab; color: #a58b62; font: 400 2.6rem/1 var(--pixel); }
+  ul :global(strong) { display: block; font: 400 1.5rem/1.1 var(--pixel); }
+  ul :global(.hint) { display: block; font: 400 1.25rem/1.3 var(--pixel); color: #8d3a2c; }
+  ul :global(button) { font: 400 1.2rem/1 var(--pixel); color: var(--ink); background: #e6d3ab; border: 0; padding: 0.75rem 0.9rem; cursor: pointer; clip-path: var(--notch); --s: 3px; }
+  ul :global(button:hover), ul :global(button:focus-visible) { background: var(--glow); outline: none; }
+  @media (max-width: 46rem) {
+    dialog { padding: 1.3rem 1.1rem; }
+    ul :global(li) { grid-template-columns: 3.4rem 1fr; }
+    ul :global(img), ul :global(i) { width: 3.4rem; height: 3.4rem; }
+    ul :global(button) { grid-column: 2; justify-self: start; margin-top: 0.3rem; }
+  }
+</style>

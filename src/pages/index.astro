@@ -1,0 +1,64 @@
+---
+import '@fontsource/jersey-15/400.css';
+import '@fontsource/courier-prime/400.css';
+import '@fontsource/courier-prime/400-italic.css';
+import '../styles/global.css';
+import Connect from '../components/Connect.astro';
+import DepthGauge from '../components/DepthGauge.astro';
+import Hunt from '../components/Hunt.astro';
+import ListView from '../components/ListView.astro';
+import Museum from '../components/Museum.astro';
+import Obituary from '../components/Obituary.astro';
+import Pickaxe from '../components/Pickaxe.astro';
+
+export const prerender = true;
+const description = 'Dig through your training history. Every exercise you gave up on is down there somewhere.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hevy Excavation</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#40386d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="screen" aria-hidden="true"><canvas id="world"></canvas></div>
+
+    <header class="hero">
+      <h1>Hevy <br />Excavation</h1>
+      <p>Every exercise you gave up on is down there somewhere.</p>
+      <button class="btn" id="dig-mine">Dig my site</button>
+      <p id="status" role="status"></p>
+    </header>
+
+    <div class="tools left"><button id="dig-demo">Try the demo</button></div>
+    <div class="tools">
+      <button id="open-hunt" hidden><i aria-hidden="true"></i><span><span class="long">Rare finds </span><span id="hunt-count"></span></span></button>
+      <button id="sound" aria-pressed="true">Sound on</button>
+      <button id="open-notes">Field notes</button>
+    </div>
+
+    <main>
+      <div id="dig"></div>
+      <Museum />
+    </main>
+
+    <DepthGauge />
+    <Hunt />
+    <Pickaxe />
+    <Obituary />
+    <ListView />
+    <Connect />
+    <div id="nametag" hidden></div>
+    <div id="toast" role="status"></div>
+    <noscript><p style="position:relative;z-index:5;background:#f8ebcf;padding:1rem">Digging needs JavaScript.</p></noscript>
+
+    <script>
+      import '../client/app';
+    </script>
+  </body>
+</html>

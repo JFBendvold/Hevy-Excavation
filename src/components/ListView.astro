@@ -1,0 +1,17 @@
+<dialog id="notes" aria-labelledby="notes-title">
+  <button class="close" data-close aria-label="Close field notes">×</button>
+  <h2 id="notes-title" tabindex="-1">Field notes</h2>
+  <p>Everything in the ground, in plain text. Contains spoilers.</p>
+  <div id="notes-body"></div>
+</dialog>
+
+<style>
+  dialog { width: min(46rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); margin: auto; overflow: auto; border: 0; padding: 1.8rem; background: var(--paper); color: var(--ink); clip-path: var(--notch); }
+  dialog::backdrop { background: rgb(29 22 48 / 0.75); }
+  .close { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; font: 400 2.12rem/1 var(--pixel); background: none; border: 0; color: inherit; cursor: pointer; }
+  h2 { font: 400 2.6rem/1 var(--pixel); margin: 0 0 0.5rem; outline: none; }
+  div :global(h3) { font: 400 1.59rem/1.2 var(--pixel); margin: 1.8rem 0 0.5rem; }
+  div :global(h4) { font: 400 1.27rem/1.2 var(--pixel); margin: 1.1rem 0 0.15rem; }
+  div :global(p), div :global(ul) { margin: 0.15rem 0; }
+  div :global(ul) { padding-left: 1.2rem; }
+</style>
